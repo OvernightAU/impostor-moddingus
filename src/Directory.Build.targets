@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../LICENSE"
+          Link="LICENSE" Pack="true" PackagePath=""
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.md"
+          Link="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath=""
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="$(MSBuildThisFileDirectory)../licenses/**/*"
+          Link="licenses/%(RecursiveDir)%(Filename)%(Extension)"
+          Pack="true" PackagePath="licenses/%(RecursiveDir)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

@@ -22,6 +22,8 @@ RUN case "$TARGETARCH" in \
   dotnet restore -r "$NETCORE_PLATFORM" ./src/Impostor.Hazel/Impostor.Hazel.csproj
 
 # Copy everything else.
+COPY LICENSE THIRD-PARTY-NOTICES.md ./
+COPY licenses/ ./licenses/
 COPY src/. ./src/
 RUN case "$TARGETARCH" in \
     amd64)  NETCORE_PLATFORM='linux-x64';; \
