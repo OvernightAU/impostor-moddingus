@@ -9,11 +9,13 @@ using Impostor.Api.Net;
 using Impostor.Api.Net.Messages.S2C;
 using Impostor.Hazel;
 using Impostor.Hazel.Udp;
+using Impostor.Server.Config;
 using Impostor.Server.Events.Client;
 using Impostor.Server.Net.Hazel;
 using Impostor.Server.Net.Manager;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.ObjectPool;
+using Microsoft.Extensions.Options;
 
 namespace Impostor.Server.Net
 {
@@ -23,18 +25,21 @@ namespace Impostor.Server.Net
         private readonly ObjectPool<MessageReader> _readerPool;
         private readonly ILogger<HazelConnection> _connectionLogger;
         private readonly IEventManager _eventManager;
+        private readonly AntiCheatConfig _antiCheatConfig;
         private UdpConnectionListener _connection;
 
         public Matchmaker(
             ClientManager clientManager,
             ObjectPool<MessageReader> readerPool,
             ILogger<HazelConnection> connectionLogger,
-            IEventManager eventManager)
+            IEventManager eventManager,
+            IOptions<AntiCheatConfig> antiCheatOptions)
         {
             _clientManager = clientManager;
             _readerPool = readerPool;
             _connectionLogger = connectionLogger;
             _eventManager = eventManager;
+            _antiCheatConfig = antiCheatOptions.Value;
         }
 
         public static bool IsHWIDValid(string hwid)
@@ -90,7 +95,7 @@ namespace Impostor.Server.Net
             {
             }
 
-            if (!IsHWIDValid(deviceId) && ClientManager.IsVersionSupported(clientVersion))
+            if (_antiCheatConfig.RequireHwid && !IsHWIDValid(deviceId) && ClientManager.IsVersionSupported(clientVersion))
             {
                 using var packet = MessageWriter.Get(MessageType.Reliable);
                 var reason = "Invalid Client Data.\nTry disabling mods or updating the game.";
